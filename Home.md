@@ -23,4 +23,4 @@ Open community (e.g. Argos)
 
 Implied:
 - Same object (all), same verb, no subject -> `401`
-- Same object, other verbs (read) -> `200` (default proxy)
+- Same object, other verbs (read), any subject -> `200` (default proxy) `{"verb":["GET", "HEAD"], "object":"*"}`
