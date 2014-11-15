@@ -4,7 +4,7 @@ Rules (in design)
 * AGORAE: anonymous party,
 * DOLOMITE: anonymous party,
 * ARGOS: read-only + open community,
-* CASSANDRE: private share + closed community 
+* CASSANDRE: private + private share + closed community 
 
 
 Anonymous party *aka* passive proxy
@@ -37,12 +37,20 @@ Open community
 Implied by the first rule:
 - Same object (all), same verb, **no subject** -> `401`
 
-Private share
--------------
+Private
+-------
 
 ```javascript
 {"object":"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", "verb":"*", "subject":"sophie"},
+
+Share
+-----
+
+```javascript
 {"object":"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", "verb":["GET","HEAD"], "subject":"aurelien"}
 ```
 
+Implied:
+- Same object, same verb, **other subject** -> `401`
+- Same object, **other verb**, same subject -> `403`
 
