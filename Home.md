@@ -3,8 +3,8 @@ Rules (in design)
 
 * AGORAE: anonymous party,
 * DOLOMITE: anonymous party,
-* ARGOS: read-only + open community,
-* CASSANDRE: private + private share + closed community 
+* ARGOS: read-only + community + public,
+* CASSANDRE: private + shared + community + public
 
 
 Anonymous party *aka* passive proxy
@@ -26,16 +26,22 @@ Precedence over `"object":"*"` rules.
 Implied:
 - Same object, **other verbs** (write) -> `405`
 
-Open community
---------------
+Community
+---------
 
 ```javascript
 {"object":"*", "verb":"*", "subject":"*"},
-{"object":"*", "verb":["GET", "HEAD"]}
 ```
 
-Implied by the first rule:
+Implied:
 - Same object (all), same verb, **no subject** -> `401`
+
+Public
+---------
+
+```javascript
+{"object":"*", "verb":["GET", "HEAD"]}
+```
 
 Private
 -------
@@ -43,8 +49,11 @@ Private
 ```javascript
 {"object":"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", "verb":"*", "subject":"sophie"},
 
-Share
------
+Implied:
+- Same object, same verb, **other subject** -> `401`
+
+Shared
+------
 
 ```javascript
 {"object":"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", "verb":["GET","HEAD"], "subject":"aurelien"}
@@ -53,4 +62,3 @@ Share
 Implied:
 - Same object, same verb, **other subject** -> `401`
 - Same object, **other verb**, same subject -> `403`
-
