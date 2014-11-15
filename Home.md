@@ -4,7 +4,7 @@ Rules (in design)
 * AGORAE: anonymous party,
 * DOLOMITE: anonymous party,
 * ARGOS: read-only + open community,
-* Cassandre: private share + closed community 
+* CASSANDRE: private share + closed community 
 
 
 Anonymous party *aka* passive proxy
