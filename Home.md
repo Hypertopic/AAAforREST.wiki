@@ -1,8 +1,8 @@
 Rules (in design)
 =================
 
-Anonymous party *aka* passive proxy (Agorae, Dolomite...)
----------------------------------------------------------
+Anonymous party *aka* passive proxy (e.g. Agorae, Dolomite...)
+--------------------------------------------------------------
 
 ```javascript
 {"verb":"*", "object":"*"}
