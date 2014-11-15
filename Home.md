@@ -18,7 +18,7 @@ Read only (e.g. Argos)
 To be put before `"object":"*"` rules.
 
 Implied:
-- Same object, *other verbs* (write) -> `405`
+- Same object, **other verbs** (write) -> `405`
 
 Open community (e.g. Argos)
 ---------------------------
@@ -29,4 +29,4 @@ Open community (e.g. Argos)
 ```
 
 Implied by the first rule:
-- Same object (all), same verb, *no subject* -> `401`
+- Same object (all), same verb, **no subject** -> `401`
