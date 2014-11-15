@@ -1,8 +1,8 @@
 Rules (in design)
 =================
 
-Anonymous party
----------------
+Anonymous party *aka* passive proxy (Agorae, Dolomite...)
+---------------------------------------------------------
 
 ```javascript
 {"verb":"*", "object":"*"}
@@ -24,9 +24,9 @@ Open community (e.g. Argos)
 ---------------------------
 
 ```javascript
-{"subject":"*", "verb":["POST", "PUT", "DELETE"], "object":"*"}
+{"subject":"*", "verb":["POST", "PUT", "DELETE"], "object":"*"},
+{"verb":["GET", "HEAD"], "object":"*"}
 ```
 
 Implied:
 - Same object (all), same verb, no subject -> `401`
-- Same object, other verbs (read), any subject -> `200` (default proxy) `{"verb":["GET", "HEAD"], "object":"*"}`
