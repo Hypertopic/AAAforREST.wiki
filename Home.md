@@ -1,14 +1,14 @@
 Rules (in design)
 =================
 
-* AGORAE: anonymous party,
-* DOLOMITE: anonymous party,
+* AGORAE: anonymous,
+* DOLOMITE: anonymous,
 * ARGOS: read-only + community + public,
 * CASSANDRE: private + shared + community + public
 
 
-Anonymous party *aka* passive proxy
------------------------------------
+Anonymous *aka* "passive proxy"
+-------------------------------
 
 ```javascript
 {"object":"*", "verb":"*"}
@@ -48,6 +48,7 @@ Private
 
 ```javascript
 {"object":"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", "verb":"*", "subject":"sophie"},
+```
 
 Implied:
 - Same object, same verb, **other subject** -> `401`
