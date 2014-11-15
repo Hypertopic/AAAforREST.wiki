@@ -15,7 +15,7 @@ Read only (e.g. Argos)
 {"object":"/e171d92c4dbce38435d63c5cf309c897", "verb":["GET", "HEAD"]}
 ```
 
-To be put before `"object":"*"` rules.
+Precedence over `"object":"*"` rules.
 
 Implied:
 - Same object, **other verbs** (write) -> `405`
