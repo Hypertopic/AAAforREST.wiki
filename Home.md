@@ -1,6 +1,13 @@
 Rules (in design)
 =================
 
+Anonymous party
+---------------
+
+```javascript
+{"verb":"*", "object":"*"}
+```
+
 Read only (e.g. Argos)
 ----------------------
 
