@@ -5,14 +5,14 @@ Anonymous party *aka* passive proxy (e.g. Agorae, Dolomite...)
 --------------------------------------------------------------
 
 ```javascript
-{"verb":"*", "object":"*"}
+{"object":"*", "verb":"*"}
 ```
 
 Read only (e.g. Argos)
 ----------------------
 
 ```javascript
-{"verb":["GET", "HEAD"], "object":"/e171d92c4dbce38435d63c5cf309c897"}
+{"object":"/e171d92c4dbce38435d63c5cf309c897", "verb":["GET", "HEAD"]}
 ```
 
 To be put before `"object":"*"` rules.
@@ -24,8 +24,8 @@ Open community (e.g. Argos)
 ---------------------------
 
 ```javascript
-{"subject":"*", "verb":["POST", "PUT", "DELETE"], "object":"*"},
-{"verb":["GET", "HEAD"], "object":"*"}
+{"object":"*", "verb":["POST", "PUT", "DELETE"], "subject":"*"},
+{"object":"*", "verb":["GET", "HEAD"]}
 ```
 
 Implied by the first rule:
