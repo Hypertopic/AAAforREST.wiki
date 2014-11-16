@@ -8,19 +8,6 @@ Anonymous *aka* "passive proxy"
 verb:"*", subject:null
 ```
 
-Read only
----------
-
-```javascript
-verb:["GET", "HEAD"], subject:null
-```
-
-Implied:
-- Same object, **other verbs** (write) -> `405`
-
-Note:
-- Precedence of `object:"{uri}"` over `object:"*"` rules.
-
 Community
 ---------
 
@@ -37,6 +24,18 @@ Public
 ```javascript
 verb:["GET", "HEAD"], subject:null
 ```
+
+Read only
+---------
+
+if precedence of `object:"{uri}"` over `object:"*"` rules.
+
+```javascript
+verb:["GET", "HEAD"], subject:null
+```
+
+Implied:
+- Same object, **other verbs** (write) -> `405`
 
 Private
 -------
