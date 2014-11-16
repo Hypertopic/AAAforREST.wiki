@@ -1,46 +1,41 @@
 Rules (in design)
 =================
 
-* AGORAE: anonymous,
-* DOLOMITE: anonymous,
-* ARGOS: read-only + community + public,
-* CASSANDRE: private + shared + community + public
-
-
 Anonymous *aka* "passive proxy"
 -------------------------------
 
 ```javascript
-{"object":"*", "verb":"*"}
+verb:"*", subject:null
 ```
 
 Read only
 ---------
 
 ```javascript
-{"object":"/e171d92c4dbce38435d63c5cf309c897", "verb":["GET", "HEAD"]}
+verb:["GET", "HEAD"], subject:null
 ```
-
-Precedence over `"object":"*"` rules.
 
 Implied:
 - Same object, **other verbs** (write) -> `405`
+
+Note:
+- Precedence of `object:"{uri}"` over `object:"*"` rules.
 
 Community
 ---------
 
 ```javascript
-{"object":"*", "verb":"*", "subject":"*"},
+verb:"*", subject:"*"
 ```
 
 Implied:
-- Same object (all), same verb, **no subject** -> `401`
+- Same object, same verb, **no subject** -> `401`
 
 Public
 ---------
 
 ```javascript
-{"object":"*", "verb":["GET", "HEAD"]}
+verb:["GET", "HEAD"], subject:null
 ```
 
 Private
@@ -63,3 +58,26 @@ Shared
 Implied:
 - Same object, same verb, **other subject** -> `401`
 - Same object, **other verb**, same subject -> `403`
+
+Examples
+========
+
+AGORAE, DOLOMITE (anonymous)
+----------------------------
+
+```javascript
+{object:"*", verb:"*"}
+```
+
+ARGOS (read-only + community + public)
+--------------------------------------
+
+```javascript
+{object:"/e171d92c4dbce38435d63c5cf309c897", verb:["GET", "HEAD"]},
+{object:"*", verb:"*", subject:"*"},
+{object:"*", verb:["GET", "HEAD"]}
+```
+
+CASSANDRE (private + shared + community + public)
+-------------------------------------------------
+
