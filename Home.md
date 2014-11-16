@@ -4,7 +4,7 @@ Rules (in design)
 Examples
 --------
 
-### AGORAE, DOLOMITE (anonymous)
+### AGORAE, DOLOMITE (passive)
 
 ```javascript
 [{object:"*", verb:"*"}]
@@ -30,7 +30,7 @@ Examples
 Specification
 -------------
 
-### Anonymous *aka* "passive proxy"
+### Passive (or anonymous)
 
 ```javascript
 verb:"*", subject:null
