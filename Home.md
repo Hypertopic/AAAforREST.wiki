@@ -54,7 +54,7 @@ verb:["GET", "HEAD"], subject:null
 ### Read only
 
 ```javascript
-subject:"{uri}", verb:["GET", "HEAD"], subject:null
+object:"{uri}", verb:["GET", "HEAD"], subject:null
 ```
 
 Note: precedence of `object:"{uri}"` over `object:"*"` rules.
