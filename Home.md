@@ -28,11 +28,11 @@ verb:["GET", "HEAD"], subject:null
 Read only
 ---------
 
-if precedence of `object:"{uri}"` over `object:"*"` rules.
-
 ```javascript
-verb:["GET", "HEAD"], subject:null
+subject:"{uri}", verb:["GET", "HEAD"], subject:null
 ```
+
+Note: precedence of `object:"{uri}"` over `object:"*"` rules.
 
 Implied:
 - Same object, **other verbs** (write) -> `405`
@@ -41,7 +41,7 @@ Private
 -------
 
 ```javascript
-{"object":"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", "verb":"*", "subject":"sophie"},
+verb:"*", subject:"{login}"
 ```
 
 Implied:
@@ -51,7 +51,7 @@ Shared
 ------
 
 ```javascript
-{"object":"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", "verb":["GET","HEAD"], "subject":"aurelien"}
+verb:["GET","HEAD"], subject:"{login}"
 ```
 
 Implied:
@@ -81,7 +81,7 @@ CASSANDRE (private + shared + community + public)
 -------------------------------------------------
 
 ```javascript
-[{object:"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", verb:"*", subject:"alice"},
+[{object:"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", verb:"*", subject:"sophie"},
 {object:"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", verb:["GET","HEAD"], subject:"aurelien"},
 {object:"*", verb:"*", subject:"*"},
 {object:"*", verb:["GET", "HEAD"]}]
