@@ -65,18 +65,24 @@ AGORAE, DOLOMITE (anonymous)
 ----------------------------
 
 ```javascript
-{object:"*", verb:"*"}
+[{object:"*", verb:"*"}]
 ```
 
 ARGOS (read-only + community + public)
 --------------------------------------
 
 ```javascript
-{object:"/e171d92c4dbce38435d63c5cf309c897", verb:["GET", "HEAD"]},
+[{object:"/e171d92c4dbce38435d63c5cf309c897", verb:["GET", "HEAD"]},
 {object:"*", verb:"*", subject:"*"},
-{object:"*", verb:["GET", "HEAD"]}
+{object:"*", verb:["GET", "HEAD"]}]
 ```
 
 CASSANDRE (private + shared + community + public)
 -------------------------------------------------
 
+```javascript
+[{object:"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", verb:"*", subject:"alice"},
+{object:"/text/IF14/cd48c7fdc83cb4ab1a61f574a6cc7f80", verb:["GET","HEAD"], subject:"aurelien"},
+{object:"*", verb:"*", subject:"*"},
+{object:"*", verb:["GET", "HEAD"]}]
+```
