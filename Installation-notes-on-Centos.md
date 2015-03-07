@@ -1,4 +1,4 @@
-Here are the steps I crossed to install on Centos 6.6. This page is provided to help users involved in a similar situation. 
+Here are the steps I crossed to install AAAforREST on Centos 6.6. This page is provided to help users involved in a similar situation. 
 
 I followed the [README](https://github.com/Hypertopic/AAAforREST/blob/master/README.md). Some adjustments were needed. 
 
@@ -11,24 +11,25 @@ I followed the [README](https://github.com/Hypertopic/AAAforREST/blob/master/REA
     cp config.sample.js config.js
 
 Some difficulties with the JavaScript version of the config file incites me to convert it to JSON
+
     mv config.js config.json
 
 A few conversions were required to switch from provided JavaScript sample to working JSON config file :
 * Delete comments
-* Delete first line 'module.exports =' in order for the file to start with a bracket
+* Delete first line `module.exports =` in order for the file to start with a bracket
 * Frame elements with quotes
-* Delete function calls like 'function(context) {'
+* Delete function calls like `function(context) {`
 
 At this stage, AAAforREST is ready starts. Before entering production, the configuration of the proxied service should be slightly. In my case, this service is provided by Apache. 
 
-By Default, my Centos server uses SELinux, that confined Apache and forgive to listen unconventional ports. However, for AAAforREST to listen to 80 port, I need Apache to listen to a different one (for instance 2345). Required to configure SELinux, semanage is not provided by Centos. I thus installed it. 
+By Default, my Centos server uses SELinux, that confined Apache and forgive to listen unconventional ports. However, for AAAforREST to listen to 80 port, I need Apache to listen to a different one (for instance 2345). Required to configure SELinux, `semanage` is not provided by Centos. I thus installed it. 
 
     yum -y install policycoreutils-python
     semanage port -a -t http_port_t -p tcp 2345
 
 I then modified Apache config file in order for it to listen to 2345 port instead of 80 (including in the VirtualHosts sections). 
     nano /etc/httpd/conf/httpd.conf 
-    service httpd start
+    service httpd restart
 
 After minor tests (`sudo` is required for port 80), AAAforREST was started as a daemon. 
     sudo node proxy.js
