@@ -28,10 +28,12 @@ By default, my Centos server uses SELinux, that confines Apache and forbids to l
     semanage port -a -t http_port_t -p tcp 2345
 
 I then modified Apache config file in order for it to listen to 2345 port instead of 80 (including in the VirtualHosts sections). 
+
     nano /etc/httpd/conf/httpd.conf 
     service httpd restart
 
 After minor tests (`sudo` is required for port 80), AAAforREST was started as a daemon. 
+
     sudo node proxy.js
     sudo forever start proxy.js
 
