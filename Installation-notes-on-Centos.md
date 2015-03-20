@@ -20,9 +20,9 @@ A few conversions were required to switch from provided JavaScript sample to wor
 * Frame elements with quotes
 * Delete function calls like `function(context) {`
 
-At this stage, AAAforREST is ready starts. Before entering production, the configuration of the proxied service should be slightly. In my case, this service is provided by Apache. 
+At this stage, AAAforREST is ready starts. Before entering production, the configuration of the proxied service should be slightly adapted. In my case, this service is provided by Apache. 
 
-By Default, my Centos server uses SELinux, that confined Apache and forgive to listen unconventional ports. However, for AAAforREST to listen to 80 port, I need Apache to listen to a different one (for instance 2345). Required to configure SELinux, `semanage` is not provided by Centos. I thus installed it. 
+By default, my Centos server uses SELinux, that confines Apache and forbids to listen to unconventional ports. However, for AAAforREST to listen to 80 port, I need Apache to listen to a different one (for instance 2345). Required to configure SELinux, `semanage` is not provided by Centos. I thus installed it. 
 
     yum -y install policycoreutils-python
     semanage port -a -t http_port_t -p tcp 2345
